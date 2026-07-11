@@ -1,0 +1,9 @@
+{
+  "name": "Perseus Studio",
+  "short_name": "Perseus",
+  "description": "The AI Platform for Modern Creators",
+  "theme_color": "#4DA6FF",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}
