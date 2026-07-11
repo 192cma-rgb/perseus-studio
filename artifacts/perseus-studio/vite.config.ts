@@ -5,21 +5,11 @@ import { defineConfig } from 'vite';
 
 import runtimeErrorOverlay from '@replit/vite-plugin-runtime-error-modal';
 
-const isDev = process.env.NODE_ENV !== 'production';
+// PORT is optional — Vercel does not set it during build.
+// Falls back to 3000 so the dev server still has a concrete port.
+const port = Number(process.env.PORT) || 3000;
 
-// PORT is only required in dev (Replit); during a Vercel build it is absent.
-const rawPort = process.env.PORT;
-let port: number | undefined;
-if (rawPort) {
-  port = Number(rawPort);
-  if (Number.isNaN(port) || port <= 0) {
-    throw new Error(`Invalid PORT value: "${rawPort}"`);
-  }
-} else if (isDev) {
-  throw new Error('PORT environment variable is required in dev mode.');
-}
-
-// BASE_PATH is provided by Replit; fall back to '/' for external builds.
+// BASE_PATH is provided by Replit; fall back to '/' for Vercel and other hosts.
 const basePath = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
